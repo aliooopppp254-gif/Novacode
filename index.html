@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCode</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">N</span><span>NovaCode</span><small>OFFLINE IDE</small></div>
+    <div class="top-actions">
+      <button id="newBtn">＋ New</button><button id="openBtn">Open File</button><button id="folderBtn">Open Folder</button><button id="saveBtn" class="primary">Save</button>
+      <button id="runBtn" class="run">▶ Run HTML</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="activity"><div class="active-icon">▤</div><div>⌕</div><div>⚙</div></aside>
+    <aside class="sidebar">
+      <div class="side-heading">EXPLORER <span>•••</span></div>
+      <div class="project-name" id="projectName">▾ &nbsp; WORKSPACE</div><div class="search-wrap"><input id="quickSearch" placeholder="Search open files..." /></div>
+      <div id="fileList" class="file-list"><div class="empty-files">Open a file to begin</div></div>
+      <div class="side-note">LOCAL WORKSPACE<br><span>No internet connection required</span></div>
+    </aside>
+    <main class="editor-area">
+      <div id="tabs" class="tabs"><div class="tab selected">◇ <span>Welcome</span></div></div>
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo">N</div><h1>Welcome to NovaCode</h1>
+        <p>A focused, offline coding workspace.</p>
+        <div class="welcome-actions">
+          <button id="welcomeNew">＋ Create a file</button>
+          <button id="welcomeOpen">↗ Open a file</button><button id="welcomeFolder">▣ Open a project</button>
+        </div>
+        <div class="tip">TIP &nbsp; Save your work often with Ctrl + S.</div>
+      </div>
+      <div class="editor-tools hidden" id="editorTools">
+        <button id="assistantToggle">✦ Nova AI</button>
+        <span class="tool-hint">Ctrl+S حفظ · Ctrl+O فتح · Ctrl+Shift+F بحث</span>
+      </div>
+      <div class="editor-and-ai">
+        <div id="editor" class="editor hidden"></div>
+        <aside id="aiPanel" class="ai-panel hidden">
+          <div class="ai-head"><div><b>✦ Nova AI</b><small>OFFLINE CODE ASSISTANT</small></div><button id="closeAI">×</button></div>
+          <p class="ai-intro">مساعد محلي يعمل بدون إنترنت. يفحص أنماطاً شائعة ويشرح أجزاء الكود.</p>
+          <div class="ai-actions">
+            <button id="analyzeBtn" class="primary">فحص الكود</button>
+            <button id="explainBtn">شرح الكود</button>
+            <button id="snippetBtn">قوالب جاهزة</button>
+          </div>
+          <div id="aiOutput" class="ai-output"><div class="ai-empty">افتح ملفاً ثم اختر فحص الكود أو شرحه.</div></div>
+          <div class="ai-foot">لا يرسل كودك إلى الإنترنت. النتائج إرشادية وليست بديلاً عن الاختبار.</div>
+        </aside>
+      </div>
+      <div class="statusbar"><span id="statusFile">Welcome</span><span id="statusLang">Ready</span><span>UTF-8</span><span>Windows desktop</span></div>
+    </main>
+  </div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
