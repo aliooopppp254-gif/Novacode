@@ -5,7 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --ia32"
+    "dist": "electron-builder --win nsis --ia32 --publish never"
   },
   "devDependencies": {
     "electron": "22.3.27",
